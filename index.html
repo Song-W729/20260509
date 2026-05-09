@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Drager Oxylog 3000 plus 使用流程与关键步骤</title>
+        <style>
+            :root {
+                --ink: #071735;
+                --text: #101622;
+                --muted: #3f4651;
+                --line: #ff7a00;
+                --orange: #ff7900;
+                --orange-dark: #ef6600;
+                --panel: #fff;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                padding: 18px;
+                background: #eef1f5;
+                color: var(--text);
+                font-family:
+                    Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+            }
+
+            .poster {
+                position: relative;
+                width: min(100%, 1024px);
+                min-height: 1536px;
+                margin: 0 auto;
+                padding: 22px 18px 12px;
+                background:
+                    radial-gradient(
+                        circle at 70% 0%,
+                        rgba(235, 238, 241, 0.8),
+                        rgba(255, 255, 255, 0) 250px
+                    ),
+                    linear-gradient(#fff 0%, #fff 100%);
+                box-shadow: 0 18px 55px rgba(0, 20, 55, 0.18);
+                overflow: hidden;
+            }
+
+            .hero {
+                position: relative;
+                height: 148px;
+            }
+
+            h1 {
+                margin: 0;
+                color: var(--ink);
+                font-size: 44px;
+                line-height: 1.08;
+                font-weight: 800;
+                letter-spacing: 0;
+            }
+
+            .subtitle {
+                margin-top: 10px;
+                color: #020711;
+                font-size: 29px;
+                line-height: 1.15;
+                font-weight: 800;
+            }
+
+            .hero-device {
+                position: absolute;
+                top: -20px;
+                right: 25px;
+                width: 326px;
+                height: auto;
+            }
+
+            .section {
+                position: relative;
+                margin-top: 8px;
+                border: 1.5px solid var(--line);
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .section-title {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 415px;
+                height: 39px;
+                margin: -1.5px 0 8px -1.5px;
+                padding: 0 26px 0 28px;
+                border-radius: 8px 8px 8px 0;
+                background: linear-gradient(
+                    90deg,
+                    var(--orange),
+                    var(--orange-dark)
+                );
+                color: #fff;
+                font-size: 25px;
+                line-height: 1;
+                font-weight: 800;
+            }
+
+            .section-title .num {
+                font-size: 32px;
+            }
+
+            .cards {
+                display: grid;
+                gap: 18px 20px;
+                padding: 0 16px 16px;
+            }
+
+            .cards.five {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .cards.four {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cards.params {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) 190px;
+                gap: 18px 16px;
+            }
+
+            .step-title {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                min-height: 23px;
+                margin-bottom: 8px;
+                color: #111;
+                font-size: 14px;
+                line-height: 1.15;
+                font-weight: 800;
+                white-space: nowrap;
+            }
+
+            .badge {
+                display: inline-grid;
+                place-items: center;
+                min-width: 20px;
+                height: 20px;
+                border-radius: 4px;
+                background: var(--orange);
+                color: #fff;
+                font-size: 16px;
+                line-height: 1;
+                font-weight: 800;
+            }
+
+            .step img {
+                display: block;
+                width: 100%;
+                height: 178px;
+                object-fit: contain;
+                border: 1px solid #bcc2c9;
+                border-radius: 10px;
+                background: #eef1f4;
+            }
+
+            .four .step img {
+                height: 232px;
+            }
+
+            .params .step img {
+                height: 132px;
+                border-radius: 7px;
+            }
+
+            .params .step.small img {
+                height: 126px;
+            }
+
+            .alarm-wide {
+                grid-column: span 2;
+            }
+
+            .step p,
+            .step-list {
+                margin: 8px 0 0;
+                font-size: 14px;
+                line-height: 1.5;
+                color: #171a20;
+            }
+
+            .step-list {
+                display: grid;
+                gap: 4px;
+                padding: 0;
+                list-style: none;
+            }
+
+            .step-list li {
+                position: relative;
+                padding-left: 17px;
+            }
+
+            .step-list li::before {
+                content: "";
+                position: absolute;
+                top: 0.45em;
+                left: 0;
+                width: 0;
+                height: 0;
+                border-top: 6px solid transparent;
+                border-bottom: 6px solid transparent;
+                border-left: 9px solid var(--orange);
+            }
+
+            .param-note {
+                grid-row: span 2;
+                align-self: stretch;
+                padding: 13px 14px;
+                border: 1px dashed var(--line);
+                border-radius: 10px;
+                color: #111;
+                font-size: 14px;
+                line-height: 1.82;
+            }
+
+            .param-note h3 {
+                margin: 0 0 6px;
+                color: var(--orange-dark);
+                font-size: 15px;
+                text-align: center;
+            }
+
+            .param-note p {
+                margin: 0;
+            }
+
+            .monitor img {
+                height: 178px;
+            }
+
+            .shutdown img {
+                height: 178px;
+            }
+
+            .footer {
+                display: grid;
+                grid-template-columns: 1.58fr 1fr;
+                gap: 0;
+                margin-top: 11px;
+                border: 1px solid #ccd0d6;
+                border-radius: 10px;
+                overflow: hidden;
+                background: #fff;
+            }
+
+            .footer-box {
+                min-height: 88px;
+                padding: 10px 18px;
+                border-right: 1px solid #ccd0d6;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .footer-box:last-child {
+                border-right: 0;
+            }
+
+            .footer h3 {
+                margin: 0 0 4px;
+                color: #102d6c;
+                font-size: 14px;
+            }
+
+            .footer ul {
+                columns: 2;
+                margin: 0;
+                padding-left: 18px;
+            }
+
+            .abbr {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2px 16px;
+                margin: 0;
+            }
+
+            .abbr div {
+                white-space: nowrap;
+            }
+
+            @media (max-width: 900px) {
+                body {
+                    padding: 0;
+                    background: #fff;
+                }
+
+                .poster {
+                    min-height: auto;
+                    box-shadow: none;
+                }
+
+                h1 {
+                    font-size: 36px;
+                }
+
+                .subtitle {
+                    font-size: 24px;
+                }
+
+                .hero-device {
+                    position: static;
+                    display: block;
+                    width: min(55%, 320px);
+                    margin-left: auto;
+                    margin-top: -20px;
+                }
+
+                .hero {
+                    height: auto;
+                }
+
+                .cards.five,
+                .cards.four,
+                .cards.params,
+                .footer {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .param-note {
+                    grid-row: auto;
+                    grid-column: 1 / -1;
+                }
+
+                .alarm-wide {
+                    grid-column: auto;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .poster {
+                    padding: 16px 10px;
+                }
+
+                h1 {
+                    font-size: 31px;
+                }
+
+                .subtitle {
+                    font-size: 20px;
+                }
+
+                .section-title {
+                    min-width: 0;
+                    width: calc(100% + 3px);
+                    font-size: 22px;
+                }
+
+                .cards.five,
+                .cards.four,
+                .cards.params,
+                .footer {
+                    grid-template-columns: 1fr;
+                }
+
+                .step img,
+                .four .step img,
+                .params .step img,
+                .params .step.small img,
+                .monitor img,
+                .shutdown img {
+                    height: auto;
+                    max-height: none;
+                }
+
+                .footer ul {
+                    columns: 1;
+                }
+            }
+
+            @media print {
+                @page {
+                    size: 1024px 1536px;
+                    margin: 0;
+                }
+
+                body {
+                    padding: 0;
+                    background: #fff;
+                }
+
+                .poster {
+                    width: 1024px;
+                    min-height: 1536px;
+                    box-shadow: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="poster">
+            <header class="hero">
+                <h1>Dräger Oxylog 3000 plus</h1>
+                <div class="subtitle">便携式呼吸机 使用流程与关键步骤</div>
+                <img
+                    class="hero-device"
+                    src="assets/hero-device.png"
+                    alt="Oxylog 3000 plus 呼吸机"
+                />
+            </header>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="num">1</span>准备与检查
+                </h2>
+                <div class="cards five">
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">1</span>检查设备
+                        </div>
+                        <img
+                            src="assets/steps/1-1-check_device.png"
+                            alt="检查设备外观"
+                        />
+                        <p>
+                            确认主机、旋钮、屏幕、电源线、呼吸回路及附件外观完好。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">2</span>安装电池/连接电源
+                        </div>
+                        <img
+                            src="assets/steps/1-2-install-the-battery-connect-the-power-supply.png"
+                            alt="安装电池连接电源"
+                        />
+                        <p>装入电池或连接外部电源，开机前确认电量充足。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">3</span>连接气源
+                        </div>
+                        <img
+                            src="assets/steps/1-3-connect_the_gas_source.png"
+                            alt="连接氧气和空气气源"
+                        />
+                        <ul class="step-list">
+                            <li>
+                                氧气管连接至 O<sub>2</sub> 接口，空气管连接至
+                                Air/COM 接口。
+                            </li>
+                            <li>确认接头插紧，无松动、漏气或反接。</li>
+                            <li>气源压力保持在 280-600 kPa 范围内。</li>
+                        </ul>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">4</span>连接呼吸回路
+                        </div>
+                        <img
+                            src="assets/steps/1-4-connect_the_respiratory_circuit.png"
+                            alt="连接呼吸回路"
+                        />
+                        <ul class="step-list">
+                            <li>将回路两端分别接入呼吸机吸气口和呼气口。</li>
+                            <li>如需湿化器，按要求接入回路中间接口。</li>
+                            <li>逐一检查所有连接处，确保密闭无泄漏。</li>
+                        </ul>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">5</span>开机自检
+                        </div>
+                        <img
+                            src="assets/steps/1-5-power-on-self-test.png"
+                            alt="开机自检"
+                        />
+                        <p>
+                            长按电源键开机，等待自检完成，确认屏幕无故障提示。
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="num">2</span>患者连接
+                </h2>
+                <div class="cards four">
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">1</span>选择患者类型
+                        </div>
+                        <img
+                            src="assets/steps/2-1-select-patient-type.png"
+                            alt="选择患者类型"
+                        />
+                        <p>
+                            根据患者年龄、体重和治疗需求选择成人、小儿或新生儿类型。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">2</span>连接患者
+                        </div>
+                        <img
+                            src="assets/steps/2-2-connect-patients.png"
+                            alt="连接患者面罩或气管插管"
+                        />
+                        <ul class="step-list">
+                            <li>将面罩、气管插管或气切接口连接到回路末端。</li>
+                            <li>使用头带或固定装置固定，避免牵拉和移位。</li>
+                            <li>观察接口贴合情况，确保患者端密闭良好。</li>
+                        </ul>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">3</span>检查密闭性
+                        </div>
+                        <img
+                            src="assets/steps/2-3-check-the-airtightness.png"
+                            alt="检查回路密闭性"
+                        />
+                        <ul class="step-list">
+                            <li>
+                                封闭患者端，可使用测试肺、手指或盖帽封闭接口。
+                            </li>
+                            <li>将呼吸机设为手动通气、吸气保持或短暂送气。</li>
+                            <li>观察压力变化；压力应保持稳定，无明显下降。</li>
+                            <li>
+                                如压力下降，检查各连接处，排除漏气后重新测试。
+                            </li>
+                        </ul>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">4</span>吸痰/必要处理
+                        </div>
+                        <img
+                            src="assets/steps/2-4-sputum-suction-necessary-treatment.png"
+                            alt="吸痰处理"
+                        />
+                        <p>存在分泌物或气道阻力增高时，先吸痰并清理气道。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="num">3</span>参数设置
+                    <small>（示例：VC-SIMV 模式）</small>
+                </h2>
+                <div class="cards params">
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">1</span>选择通气模式
+                        </div>
+                        <img
+                            src="assets/steps/3-1-select-ventilation-mode.png"
+                            alt="选择通气模式"
+                        />
+                        <p>进入模式菜单，旋转并按压旋钮确认所需通气模式。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">2</span>设置潮气量（VT）
+                        </div>
+                        <img
+                            src="assets/steps/3-2-set-tidal-volume-VT.png"
+                            alt="设置潮气量"
+                        />
+                        <p>按理想体重和病情设置潮气量，成人常用 6-8 mL/kg。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">3</span>设置呼吸频率（f）
+                        </div>
+                        <img
+                            src="assets/steps/3-3-set-respiratory-rate-f.png"
+                            alt="设置呼吸频率"
+                        />
+                        <p>根据患者通气需求设置每分钟呼吸次数。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">4</span>设置吸呼比（I:E）
+                        </div>
+                        <img
+                            src="assets/steps/3-4-set-inspiratory-expiratory-ratio-IE.png"
+                            alt="设置吸呼比"
+                        />
+                        <p>设置吸气与呼气时间比，常用范围约 1:2 至 1:3。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">5</span>设置吸气流速（Flow）
+                        </div>
+                        <img
+                            src="assets/steps/3-5-set-inspiratory-flow-Flow.png"
+                            alt="设置吸气流速"
+                        />
+                        <p>根据潮气量、吸气时间和波形情况设置吸气流速。</p>
+                    </article>
+
+                    <article class="step small">
+                        <div class="step-title">
+                            <span class="badge">6</span>设置PEEP
+                        </div>
+                        <img
+                            src="assets/steps/3-6-set-PEEP.png"
+                            alt="设置 PEEP"
+                        />
+                        <p>根据氧合、循环状态和医嘱设置 PEEP。</p>
+                    </article>
+                    <article class="step small">
+                        <div class="step-title">
+                            <span class="badge">7</span>设置 FiO₂
+                        </div>
+                        <img
+                            src="assets/steps/3-7-set-FiO2.png"
+                            alt="设置 FiO2"
+                        />
+                        <p>按血氧目标调节吸入氧浓度，避免长期不必要高氧。</p>
+                    </article>
+                    <article class="step small">
+                        <div class="step-title">
+                            <span class="badge">8</span>触发灵敏度
+                        </div>
+                        <img
+                            src="assets/steps/3-8-trigger-sensitivity.png"
+                            alt="设置触发灵敏度"
+                        />
+                        <p>
+                            根据患者自主呼吸力度设置触发灵敏度，减少漏触发或误触发。
+                        </p>
+                    </article>
+                    <article class="step small">
+                        <div class="step-title">
+                            <span class="badge">9</span>报警限设置
+                        </div>
+                        <img
+                            src="assets/steps/3-9-alarm-limit-setting.png"
+                            alt="设置报警限"
+                        />
+                        <ul class="step-list">
+                            <li>
+                                按患者状态设置压力、分钟通气量、频率等报警限。
+                            </li>
+                            <li>
+                                确认报警音量、视觉提示和报警记录均可正常识别。
+                            </li>
+                        </ul>
+                    </article>
+                    <article class="step small">
+                        <aside class="param-note">
+                            <h3>常用参数参考（成人）</h3>
+                            <p>VT：6-8 mL/kg</p>
+                            <p>f：12-20 次/分</p>
+                            <p>I:E：1:2 ~ 1:3</p>
+                            <p>PEEP：3-8 mbar</p>
+                            <p>FiO₂：按需调节，维持 SpO₂，92%-96%</p>
+                            <p>吸气流速：30-60 L/min</p>
+                        </aside>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="num">4</span>通气支持与监测
+                </h2>
+                <div class="cards five monitor">
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">1</span>开始通气
+                        </div>
+                        <img
+                            src="assets/steps/4-1-start-ventilation.png"
+                            alt="开始通气"
+                        />
+                        <p>
+                            确认参数和连接无误后开始通气，观察胸廓起伏和患者反应。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">2</span>监测波形
+                        </div>
+                        <img
+                            src="assets/steps/4-2-monitor-waveform.png"
+                            alt="监测通气波形"
+                        />
+                        <p>
+                            连续观察压力、流量和容量波形，判断同步性和通气效果。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">3</span>监测数值
+                        </div>
+                        <img
+                            src="assets/steps/4-3-monitor-numerical-value.png"
+                            alt="监测通气数值"
+                        />
+                        <p>
+                            重点关注 Ppeak、MV、VTe、f、FiO₂、PEEP 等关键数值。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">4</span>调整参数
+                        </div>
+                        <img
+                            src="assets/steps/4-4-adjust-parameters.png"
+                            alt="调整呼吸机参数"
+                        />
+                        <p>结合波形、血氧、二氧化碳和临床表现调整参数。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">5</span>处理报警
+                        </div>
+                        <img
+                            src="assets/steps/4-5-handle-alarm.png"
+                            alt="处理报警"
+                        />
+                        <ul class="step-list">
+                            <li>先评估患者生命体征和胸廓起伏。</li>
+                            <li>再检查气源、管路、接口、参数和报警提示。</li>
+                            <li>处理后确认报警解除，并持续观察通气效果。</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="num">5</span>结束与关机
+                </h2>
+                <div class="cards five shutdown">
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">1</span>停止通气
+                        </div>
+                        <img
+                            src="assets/steps/5-1-stop-ventilation.png"
+                            alt="停止通气"
+                        />
+                        <p>按医嘱逐步降低支持，确认自主呼吸稳定后停止通气。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">2</span>脱机与断开连接
+                        </div>
+                        <img
+                            src="assets/steps/5-2-offline-and-disconnected.png"
+                            alt="断开患者连接"
+                        />
+                        <ul class="step-list">
+                            <li>先断开患者端连接，取下面罩或气管接口。</li>
+                            <li>再断开设备端回路接头，避免牵拉患者或管路。</li>
+                            <li>如连接湿化器，最后断开湿化器并整理管路。</li>
+                        </ul>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">3</span>关闭气源
+                        </div>
+                        <img
+                            src="assets/steps/5-3-turn-off-the-gas-source.png"
+                            alt="关闭气源"
+                        />
+                        <p>关闭气源阀门，确认压力释放后再断开气源连接。</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">4</span>关机
+                        </div>
+                        <img
+                            src="assets/steps/5-4-shut-down.png"
+                            alt="关闭设备电源"
+                        />
+                        <p>
+                            长按电源键并按提示确认关机，待屏幕完全关闭后收纳。
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="step-title">
+                            <span class="badge">5</span>清洁与消毒
+                        </div>
+                        <img
+                            src="assets/steps/5-5-cleaning-and-disinfection.png"
+                            alt="设备清洁消毒"
+                        />
+                        <p>清洁主机外表面，按院感要求处理回路、面罩和附件。</p>
+                    </article>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <section class="footer-box">
+                    <h3>注意事项</h3>
+                    <ul>
+                        <li>使用前请仔细阅读说明书。</li>
+                        <li>确保气源压力在 280-600 kPa 范围内。</li>
+                        <li>定期检查管路、过滤器及湿化器，防止堵塞或感染。</li>
+                        <li>运输过程中注意固定设备。</li>
+                        <li>本设备仅限专业人员使用。</li>
+                    </ul>
+                </section>
+                <section class="footer-box">
+                    <h3>缩写说明</h3>
+                    <div class="abbr">
+                        <div>VT：潮气量</div>
+                        <div>PEEP：呼气末正压</div>
+                        <div>MV：分钟通气量</div>
+                        <div>f：呼吸频率</div>
+                        <div>FiO₂：吸入氧浓度</div>
+                        <div>VTe：呼气潮气量</div>
+                        <div>I:E：吸呼比</div>
+                        <div>Ppeak：峰压</div>
+                    </div>
+                </section>
+            </footer>
+        </main>
+    </body>
+</html>
